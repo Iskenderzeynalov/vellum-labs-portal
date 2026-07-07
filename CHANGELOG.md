@@ -24,7 +24,7 @@
 
 ### Fixed
 - `/api/invoices` now returns real Notion data — corrected `NOTION_INVOICES_DB_ID` to the
-  "Finances [Client-Facing]" database (`2e95ea95-c3c8-804e-9001-c4a5ea00b469`) and shared
+  "Finances [Client-Facing]" database and shared
   that database with the Notion integration
 - Removed temporary debug field from invoices error response
 
