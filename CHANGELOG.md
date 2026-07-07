@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added (Phase 6 — security hardening)
+- Full Cloudflare Access JWT verification in `functions/api/_middleware.ts`:
+  RS256 signature check against the team's public keys (`/cdn-cgi/access/certs`,
+  cached 6h), plus expiry, issuer, and audience validation. Enabled by setting
+  `CF_ACCESS_TEAM_DOMAIN` (and optionally `CF_ACCESS_AUD`) in Cloudflare Pages
+  env vars; falls back to the previous decode-only behavior when unset
+- Security headers on all API responses (`Cache-Control: no-store`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`)
+- Input validation on `POST /api/request`: type checks, 200-char subject limit,
+  5000-char message limit, friendly 400 errors for malformed JSON
+
+### Fixed
+- `createClientRequest` now throws on Notion API errors instead of silently
+  succeeding, so the Request Update form shows a real error state
+
 ### Changed
 - Marked Phases 4 & 5 complete in CLAUDE.md — all pages fetch live data via
   `useData`/`ClientContext` and nothing imports `src/mock/data.ts` anymore;

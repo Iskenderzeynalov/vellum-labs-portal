@@ -388,7 +388,7 @@ export async function createClientRequest(
   subject: string,
   message: string
 ): Promise<void> {
-  await fetch("https://api.notion.com/v1/pages", {
+  const res = await fetch("https://api.notion.com/v1/pages", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -420,4 +420,9 @@ export async function createClientRequest(
       },
     }),
   });
+
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`Notion API error ${res.status}: ${err}`);
+  }
 }
