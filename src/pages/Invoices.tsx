@@ -25,7 +25,7 @@ export function Invoices() {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {loading ? (
           [...Array(3)].map((_, i) => (
-            <div key={i} className="h-24 rounded-xl border border-zinc-800 bg-zinc-900 animate-pulse" />
+            <div key={i} className="h-24 rounded-xl surface animate-pulse" />
           ))
         ) : (
           <>
@@ -56,8 +56,8 @@ export function Invoices() {
       )}
 
       {!loading && !error && allInvoices.length > 0 && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden">
-          <div className="hidden sm:grid grid-cols-5 px-5 py-3 border-b border-zinc-800 text-xs font-medium text-zinc-500 uppercase tracking-wider">
+        <div className="rounded-2xl surface overflow-hidden">
+          <div className="hidden sm:grid grid-cols-5 px-5 py-3 border-b border-white/[0.06] text-xs font-medium text-zinc-500 uppercase tracking-wider">
             <span>Invoice</span>
             <span>Amount</span>
             <span>Due Date</span>
@@ -75,7 +75,7 @@ export function Invoices() {
 
 function InvoiceRow({ invoice }: { invoice: ApiInvoice }) {
   return (
-    <div className="flex flex-col sm:grid sm:grid-cols-5 items-start sm:items-center gap-2 sm:gap-0 px-5 py-4 hover:bg-zinc-800/30 transition-colors">
+    <div className="flex flex-col sm:grid sm:grid-cols-5 items-start sm:items-center gap-2 sm:gap-0 px-5 py-4 hover:bg-white/[0.02] transition-colors">
       <div className="flex items-center gap-2">
         <Receipt className="w-4 h-4 text-zinc-500 shrink-0" />
         <span className="text-sm font-medium text-zinc-200">{invoice.invoiceNumber}</span>

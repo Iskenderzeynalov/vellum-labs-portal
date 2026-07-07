@@ -140,7 +140,7 @@ export function StatusBadge({ status }: { status: Status }) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
+        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ring-1 ring-inset ring-white/[0.08]",
         config.bg,
         config.text
       )}

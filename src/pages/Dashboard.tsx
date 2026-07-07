@@ -19,11 +19,11 @@ export function Dashboard() {
   if (clientLoading) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-64 bg-zinc-800 rounded animate-pulse" />
-        <div className="h-4 w-48 bg-zinc-800 rounded animate-pulse" />
+        <div className="h-8 w-64 bg-white/[0.06] rounded animate-pulse" />
+        <div className="h-4 w-48 bg-white/[0.06] rounded animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[...Array(2)].map((_, i) => (
-            <div key={i} className="h-24 rounded-xl bg-zinc-900 border border-zinc-800 animate-pulse" />
+            <div key={i} className="h-24 rounded-xl surface animate-pulse" />
           ))}
         </div>
       </div>
@@ -42,7 +42,11 @@ export function Dashboard() {
     <div className="space-y-6">
       <PageHeader
         title={"Welcome back, " + client.name}
-        subtitle="Here is your project overview."
+        subtitle={new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        }) + " — here is your project overview."}
       />
 
       {/* Status + services */}
@@ -156,16 +160,16 @@ function QuickLink({
     <Link
       to={to}
       className={
-        "flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-medium transition-all " +
+        "flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium transition-all " +
         (highlight
-          ? "border-violet-500/30 bg-violet-500/10 text-violet-300 hover:bg-violet-500/20"
-          : "border-zinc-800 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100")
+          ? "border border-violet-500/30 bg-gradient-to-b from-violet-500/[0.14] to-violet-500/[0.06] text-violet-200 hover:border-violet-400/50 shadow-[inset_0_1px_0_0_rgba(196,181,253,0.12)]"
+          : "surface surface-hover text-zinc-300 hover:text-zinc-100")
       }
     >
       <span>{label}</span>
       <div className="flex items-center gap-2">
         {count !== undefined && (
-          <span className="text-xs bg-zinc-700 text-zinc-300 px-1.5 py-0.5 rounded-full">{count}</span>
+          <span className="text-xs bg-white/[0.08] text-zinc-200 px-2 py-0.5 rounded-full tabular-nums ring-1 ring-inset ring-white/[0.08]">{count}</span>
         )}
         <Icon className="w-4 h-4 opacity-50" />
       </div>

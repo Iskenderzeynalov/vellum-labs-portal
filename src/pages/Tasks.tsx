@@ -29,7 +29,7 @@ export function Tasks() {
       <PageHeader title="Tasks" subtitle="Track open tasks, client actions, and completed work." />
 
       {/* Filter tabs */}
-      <div className="flex flex-wrap gap-1 border border-zinc-800 rounded-lg p-1 bg-zinc-900 w-fit">
+      <div className="flex flex-wrap gap-1 surface rounded-xl p-1 w-fit">
         {(
           [
             { key: "all", label: "Open" },
@@ -41,8 +41,10 @@ export function Tasks() {
           <button
             key={key}
             onClick={() => setFilter(key)}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-              filter === key ? "bg-zinc-700 text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              filter === key
+                ? "bg-white/[0.08] text-zinc-50 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+                : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
             {label}
@@ -76,10 +78,10 @@ function TaskRow({ task }: { task: ApiTask }) {
     <div
       className={`flex items-start gap-4 p-4 rounded-xl border transition-colors ${
         isCompleted
-          ? "border-zinc-800/50 bg-zinc-900/50 opacity-60"
+          ? "border-white/[0.04] bg-white/[0.01] opacity-60"
           : task.taskType === "Client" && task.status !== "Completed"
           ? "border-amber-400/20 bg-amber-400/5"
-          : "border-zinc-800 bg-zinc-900"
+          : "surface surface-hover"
       }`}
     >
       <div className="mt-0.5 shrink-0">
@@ -123,7 +125,7 @@ function LoadingSkeleton({ rows }: { rows: number }) {
   return (
     <div className="space-y-2">
       {[...Array(rows)].map((_, i) => (
-        <div key={i} className="h-20 rounded-xl border border-zinc-800 bg-zinc-900 animate-pulse" />
+        <div key={i} className="h-20 rounded-xl surface animate-pulse" />
       ))}
     </div>
   );

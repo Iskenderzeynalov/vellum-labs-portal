@@ -13,7 +13,7 @@ export function Reports() {
       {loading && (
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-20 rounded-xl border border-zinc-800 bg-zinc-900 animate-pulse" />
+            <div key={i} className="h-20 rounded-xl surface animate-pulse" />
           ))}
         </div>
       )}
@@ -43,9 +43,9 @@ export function Reports() {
 
 function ReportRow({ report, isLatest }: { report: ApiReport; isLatest: boolean }) {
   return (
-    <div className="flex items-center gap-4 p-4 rounded-xl border border-zinc-800 bg-zinc-900 hover:bg-zinc-800/50 transition-colors">
+    <div className="flex items-center gap-4 p-4 rounded-xl surface surface-hover">
       {/* Icon */}
-      <div className="w-9 h-9 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0">
+      <div className="w-9 h-9 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
         <FileText className="w-4 h-4 text-zinc-400" />
       </div>
 
