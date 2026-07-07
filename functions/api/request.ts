@@ -22,10 +22,24 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
     );
     if (!client) return json({ error: "Client not found." }, 404);
 
-    const body = await ctx.request.json<{ subject?: string; message: string }>();
+    let body: { subject?: unknown; message?: unknown };
+    try {
+      body = await ctx.request.json();
+    } catch {
+      return json({ error: "Invalid request body." }, 400);
+    }
 
-    if (!body.message?.trim()) {
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const subject = typeof body.subject === "string" ? body.subject.trim() : "";
+
+    if (!message) {
       return json({ error: "Message is required." }, 400);
+    }
+    if (message.length > 5000) {
+      return json({ error: "Message is too long (max 5000 characters)." }, 400);
+    }
+    if (subject.length > 200) {
+      return json({ error: "Subject is too long (max 200 characters)." }, 400);
     }
 
     await createClientRequest(
@@ -33,8 +47,8 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
       ctx.env.NOTION_CLIENT_REQUESTS_DB_ID,
       client.notionPageId,
       client.name,
-      body.subject ?? "",
-      body.message
+      subject,
+      message
     );
 
     return json({ ok: true });

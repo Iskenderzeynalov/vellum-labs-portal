@@ -56,8 +56,8 @@ Notion API  (server-side only)
 - [x] Phase 1 — Project scaffold (Vite + React + TS + Tailwind)
 - [x] Phase 2 — Static mock UI (all pages, mock data)
 - [x] Phase 3 — Cloudflare Pages Functions + Notion service layer
-- [ ] Phase 4 — Wire frontend to real API (replace mock data)
-- [ ] Phase 5 — Cloudflare Pages deployment
+- [x] Phase 4 — Wire frontend to real API (replace mock data)
+- [x] Phase 5 — Cloudflare Pages deployment
 - [ ] Phase 6 — Testing & security checks
 
 ---
