@@ -37,7 +37,7 @@ export function Links() {
       {loading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-20 rounded-xl border border-zinc-800 bg-zinc-900 animate-pulse" />
+            <div key={i} className="h-20 rounded-xl surface animate-pulse" />
           ))}
         </div>
       )}
@@ -82,9 +82,9 @@ function LinkCard({ link, Icon }: { link: ApiLink; Icon: React.ElementType }) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-3 p-4 rounded-xl border border-zinc-800 bg-zinc-900 hover:bg-zinc-800/70 hover:border-zinc-700 transition-all"
+      className="group flex items-start gap-3 p-4 rounded-xl surface surface-hover"
     >
-      <div className="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 group-hover:border-zinc-600 transition-colors">
+      <div className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-white/[0.15] transition-colors">
         <Icon className="w-4 h-4 text-zinc-400" />
       </div>
       <div className="flex-1 min-w-0">

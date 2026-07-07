@@ -87,7 +87,7 @@ export function RequestUpdate() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="e.g. Question about last week's results"
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors"
+              className="w-full bg-white/[0.04] border border-white/[0.09] rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors"
             />
           </div>
 
@@ -102,7 +102,7 @@ export function RequestUpdate() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="What would you like to know or discuss? Be as specific as possible so we can help you quickly."
               required
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors resize-none"
+              className="w-full bg-white/[0.04] border border-white/[0.09] rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors resize-none"
             />
           </div>
 

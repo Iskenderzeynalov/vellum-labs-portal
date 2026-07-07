@@ -13,7 +13,7 @@ export function Meetings() {
       {loading && (
         <div className="space-y-4">
           {[...Array(2)].map((_, i) => (
-            <div key={i} className="h-64 rounded-xl border border-zinc-800 bg-zinc-900 animate-pulse" />
+            <div key={i} className="h-64 rounded-xl surface animate-pulse" />
           ))}
         </div>
       )}
@@ -39,8 +39,8 @@ export function Meetings() {
 
 function MeetingCard({ meeting }: { meeting: ApiMeeting }) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden">
-      <div className="flex items-start justify-between p-5 border-b border-zinc-800">
+    <div className="rounded-2xl surface overflow-hidden">
+      <div className="flex items-start justify-between p-5 border-b border-white/[0.06]">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Calendar className="w-4 h-4 text-zinc-500" />
@@ -107,7 +107,7 @@ function SectionBox({
 }: {
   label: string; text: string; color: "zinc" | "amber"; icon?: React.ReactNode;
 }) {
-  const bg = color === "amber" ? "bg-amber-400/5 border-amber-400/15" : "bg-zinc-800/50 border-zinc-700/50";
+  const bg = color === "amber" ? "bg-amber-400/5 border-amber-400/15" : "bg-white/[0.03] border-white/[0.07]";
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
