@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+- Marked Phases 4 & 5 complete in CLAUDE.md — all pages fetch live data via
+  `useData`/`ClientContext` and nothing imports `src/mock/data.ts` anymore;
+  the mock file is kept for reference until Phase 6 sign-off
+
 ### Fixed
 - `/api/invoices` now returns real Notion data — corrected `NOTION_INVOICES_DB_ID` to the
   "Finances [Client-Facing]" database (`2e95ea95-c3c8-804e-9001-c4a5ea00b469`) and shared
